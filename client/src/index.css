@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-neon-dark text-white font-sans antialiased overflow-x-hidden;
+    background-image: 
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)),
+      radial-gradient(circle at 50% 50%, rgba(176, 38, 255, 0.08) 0%, rgba(5, 5, 8, 1) 100%);
+    background-size: 100% 4px, 6px 100%, 100% 100%;
+    background-attachment: fixed;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Interactive holographic scanlines */
+  body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    z-index: 99999;
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  /* Deeper Glassmorphism with Premium Gradient Borders */
+  .glass-card {
+    @apply bg-black/45 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] relative overflow-hidden transition-all duration-300;
+  }
+  
+  .glass-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent;
+  }
+
+  .glass-card-hover {
+    @apply hover:border-neon-purple/40 hover:shadow-[0_0_20px_rgba(176,38,255,0.2)] hover:-translate-y-1 transition-all duration-300;
+  }
+
+  /* Neon Glowing Borders */
+  .neon-border-purple {
+    @apply border border-neon-purple/30 shadow-[0_0_15px_rgba(176,38,255,0.15)];
+  }
+  .neon-border-blue {
+    @apply border border-neon-blue/30 shadow-[0_0_15px_rgba(0,243,255,0.15)];
+  }
+  .neon-border-pink {
+    @apply border border-neon-pink/30 shadow-[0_0_15px_rgba(255,0,170,0.15)];
+  }
+  .neon-border-green {
+    @apply border border-neon-green/30 shadow-[0_0_15px_rgba(57,255,20,0.15)];
+  }
+
+  /* Cyber Glow Typography */
+  .glow-text-purple {
+    text-shadow: 0 0 10px rgba(176, 38, 255, 0.6), 0 0 2px rgba(176, 38, 255, 1);
+  }
+  .glow-text-blue {
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.6), 0 0 2px rgba(0, 243, 255, 1);
+  }
+  .glow-text-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 170, 0.6), 0 0 2px rgba(255, 0, 170, 1);
+  }
+  .glow-text-green {
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.6), 0 0 2px rgba(57, 255, 20, 1);
+  }
+
+  /* Cyber Grid Background Element */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center;
+  }
+
+  /* Futuristic Cyber Buttons */
+  .btn-primary {
+    @apply relative px-6 py-3 rounded-xl font-bold font-mono tracking-wider transition-all duration-300 bg-gradient-to-r from-neon-purple via-neon-pink to-neon-blue hover:from-neon-blue hover:to-neon-purple text-white shadow-[0_0_15px_rgba(176,38,255,0.4)] hover:shadow-[0_0_25px_rgba(0,243,255,0.7)] hover:scale-[1.03] active:scale-[0.97] cursor-pointer overflow-hidden;
+  }
+  
+  .btn-primary::after {
+    content: '';
+    @apply absolute top-0 left-[-50%] w-[30%] h-full bg-white/25 skew-x-[-25deg] transition-all duration-1000 ease-out pointer-events-none;
+  }
+
+  .btn-primary:hover::after {
+    @apply left-[150%] duration-1000;
+  }
+  
+  .btn-outline {
+    @apply relative px-6 py-3 rounded-xl font-bold font-mono tracking-wider transition-all duration-300 border border-neon-purple/50 text-neon-purple bg-transparent hover:bg-neon-purple/15 hover:text-white hover:border-neon-purple hover:shadow-[0_0_15px_rgba(176,38,255,0.3)] hover:scale-[1.03] active:scale-[0.97] cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-white font-mono text-sm focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue focus:shadow-[0_0_15px_rgba(0,243,255,0.2)] transition-all duration-300 backdrop-blur-md;
+  }
+
+  /* Matrix scan effects */
+  .cyber-scanner {
+    position: relative;
+    overflow: hidden;
+  }
+  .cyber-scanner::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(0, 243, 255, 0.15), transparent);
+    animation: scanner-loop 3s linear infinite;
+    pointer-events: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b026ff, #ff00aa);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f3ff;
+}
+
+/* Animations */
+@keyframes scanner-loop {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+@keyframes glitch-flicker {
+  0% { opacity: 0.98; filter: hue-rotate(0deg); }
+  50% { opacity: 1; filter: hue-rotate(10deg); }
+  100% { opacity: 0.98; filter: hue-rotate(0deg); }
+}
+
+.glitch-text {
+  animation: glitch-flicker 4s infinite alternate;
+}
+
